@@ -122,28 +122,40 @@ static int stencil_step(void)
 
 int main(int argc, char**argv)
 {
+  if (argc == 2)
+  {
+      size_x = atoi(argv[1]);
+      size_y = size_x;
+
+      if (size_x < 3)
+          return EXIT_FAILURE;
+  }
   stencil_init();
   printf("# init:\n");
-  stencil_display(0, size_x - 1, 0, size_y - 1);
+  if (size_x <= 30)
+    stencil_display(0, size_x - 1, 0, size_y - 1);
 
   struct timespec t1, t2;
   clock_gettime(CLOCK_MONOTONIC, &t1);
-  int s;
-  for(s = 0; s < stencil_max_steps; s++)
-    {
+  int s = 0;
+
+  while (s < stencil_max_steps)
+  {
       int convergence = stencil_step();
-      if(convergence)
-        {
+      s++;
+      if (convergence)
           break;
-        }
-    }
+  }
   clock_gettime(CLOCK_MONOTONIC, &t2);
   const double t_usec = (t2.tv_sec - t1.tv_sec) * 1000000.0 + (t2.tv_nsec - t1.tv_nsec) / 1000.0;
   printf("# steps = %d\n", s);
   printf("# time = %g usecs.\n", t_usec);
-  printf("# gflops = %g\n", (6.0 * size_x * size_y * s) / (t_usec * 1000));
-  stencil_display(0, size_x - 1, 0, size_y - 1);
-  stencil_save();
+ // printf("# gflops = %g\n", (6.0 * size_x * size_y * s) / (t_usec * 1000));
+  printf("# gflops = %g\n", (6.0 * (size_x - 2) * (size_y - 2) * s) / (t_usec * 1000.0));
+  if (size_x <= 30)
+    stencil_display(0, size_x - 1, 0, size_y - 1);
+  if (size_x <= 30)
+    stencil_save();
   stencil_free();
 
   return 0;
