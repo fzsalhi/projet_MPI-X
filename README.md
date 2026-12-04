@@ -3,7 +3,7 @@
 Projet du cours IT389 « Langages du parallélisme » (ENSEIRB-MATMECA, parcours CISD).
 Encadrant : Alexandre Denis.
 
-**Binôme :** NOM Prénom — NOM Prénom
+**Binôme :** SALHI Fatima-Zahra — AREZQI Wiam
 
 ## Objectif
 
