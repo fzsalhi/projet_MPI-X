@@ -120,12 +120,36 @@ plt.plot(
 
 plt.xlabel("Nombre de processus")
 plt.ylabel("Speedup")
-plt.title("Strong scaling - MPI")
+plt.title("Strong scaling - Speedup")
 plt.xticks(processes_strong)
 plt.grid(True)
 plt.legend()
 plt.tight_layout()
 plt.savefig(directory / "strong_scaling.png", dpi=300)
+plt.close()
+
+
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    processes_strong, gflops_strong,
+    marker="o", label="Performance mesuree"
+)
+
+plt.plot(
+    processes_strong,
+    [gflops_strong[0] * p for p in processes_strong],
+    linestyle="--", label="Performance ideale"
+)
+
+plt.xlabel("Nombre de processus")
+plt.ylabel("Performance (GFLOP/s)")
+plt.title("Strong scaling - Performance")
+plt.xticks(processes_strong)
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+plt.savefig(directory / "strong_scaling_gflops.png", dpi=300)
 plt.close()
 
 
@@ -152,16 +176,39 @@ plt.plot(
 )
 
 plt.axhline(
-    y=100, linestyle="--",
-    label="Efficacite ideale"
+    y=100, linestyle="--", label="Efficacite ideale"
 )
 
 plt.xlabel("Nombre de processus")
 plt.ylabel("Efficacite (%)")
-plt.title("Weak scaling - MPI")
+plt.title("Weak scaling - Efficacite")
 plt.xticks(processes_weak)
 plt.grid(True)
 plt.legend()
 plt.tight_layout()
 plt.savefig(directory / "weak_scaling.png", dpi=300)
+plt.close()
+
+
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    processes_weak, gflops_weak,
+    marker="o", label="Performance mesuree"
+)
+
+plt.plot(
+    processes_weak,
+    [gflops_weak[0] * p for p in processes_weak],
+    linestyle="--", label="Performance ideale"
+)
+
+plt.xlabel("Nombre de processus")
+plt.ylabel("Performance (GFLOP/s)")
+plt.title("Weak scaling - Performance")
+plt.xticks(processes_weak)
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+plt.savefig(directory / "weak_scaling_gflops.png", dpi=300)
 plt.close()
